@@ -8,16 +8,21 @@ export const InterviewProvider = ({ children }) => {
     const [report, setReport] = useState(null);
     const [reports, setReports] = useState([]);
 
-    const contextValue = useMemo(() => {
-        return {
-            loading,
-            setLoading,
-            report,
-            setReport,
-            reports,
-            setReports
-        };
-    }, [loading, report, reports]);
+    // Reset interview data
+    const resetInterview = () => {
+        setLoading(false);
+        setReport(null);
+    };
+
+    const contextValue = useMemo(() => ({
+        loading,
+        setLoading,
+        report,
+        setReport,
+        reports,
+        setReports,
+        resetInterview
+    }), [loading, report, reports]);
 
     return (
         <InterviewContext.Provider value={contextValue}>
