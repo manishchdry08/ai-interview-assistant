@@ -1,4 +1,3 @@
-
 import { createBrowserRouter } from "react-router";
 
 import Login from "./features/auth/pages/Login";
@@ -9,24 +8,22 @@ import Home from "./features/interview/pages/Home";
 import Interview from "./features/interview/pages/Interview";
 
 // 404 Page
-const NotFound = () => {
-    return (
-        <div>
-            <h1>404 - Page Not Found</h1>
-            <p>The page you are looking for does not exist.</p>
-        </div>
-    );
-};
+const NotFound = () => (
+    <div>
+        <h1>404 - Page Not Found</h1>
+        <p>The page you are looking for does not exist.</p>
+    </div>
+);
 
 // Application Routes
 export const router = createBrowserRouter([
     {
         path: "/login",
-        element: <Login />
+        element: <Login />,
     },
     {
         path: "/register",
-        element: <Register />
+        element: <Register />,
     },
     {
         path: "/",
@@ -34,7 +31,7 @@ export const router = createBrowserRouter([
             <Protected>
                 <Home />
             </Protected>
-        )
+        ),
     },
     {
         path: "/interview/:interviewId",
@@ -42,10 +39,10 @@ export const router = createBrowserRouter([
             <Protected>
                 <Interview />
             </Protected>
-        )
+        ),
     },
     {
         path: "*",
-        element: <NotFound />
-    }
+        element: <NotFound />,
+    },
 ]);
