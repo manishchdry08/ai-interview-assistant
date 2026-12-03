@@ -2,7 +2,8 @@
 main {
     min-height: 100vh;
     width: 100%;
-    padding: 1rem;
+    padding: 1.5rem;
+    background: #f9fafb;
 
     display: flex;
     justify-content: center;
@@ -10,7 +11,11 @@ main {
 
     .form-container {
         width: 100%;
-        max-width: 400px;
+        max-width: 420px;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 
         display: flex;
         flex-direction: column;
@@ -35,10 +40,15 @@ main {
             padding: 0.75rem 1rem;
             border-radius: 0.75rem;
             font-size: 1rem;
-            transition: border-color 0.2s ease;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: #9ca3af;
+            }
 
             &:focus {
                 border-color: #e1034d;
+                box-shadow: 0 0 0 3px rgba(225, 3, 77, 0.1);
             }
         }
     }
