@@ -6,19 +6,21 @@ import { useAuth } from "../hooks/useAuth";
 const Protected = ({ children }) => {
     const { loading, user } = useAuth();
 
+    // Handle authentication loading state
     if (loading) {
         return (
-            <main>
-                <h1>Checking authentication...</h1>
+            <main className="auth-loading">
+                <p>Verifying your session, please wait...</p>
             </main>
         );
     }
 
+    // Redirect unauthenticated users
     if (!user) {
         return <Navigate to="/login" replace />;
     }
 
-    return children;
+    return <>{children}</>;
 };
 
 export default Protected;
